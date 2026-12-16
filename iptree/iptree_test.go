@@ -768,7 +768,7 @@ func TestDeleteByNet(t *testing.T) {
 	v, ok := r.root64.ExactMatch(0x20010db800000000, 64)
 	if ok {
 		t.Errorf("Expected no subtree node at 0x%016x, %d after deleting all long mask addresses but got %#v",
-			0x20010db800000000, 64, v)
+			uint64(0x20010db800000000), 64, v)
 	}
 
 	r, ok = r.DeleteByNet(n6Short2)
